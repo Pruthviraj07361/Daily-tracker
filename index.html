@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyTrack — Sign in</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark"><i class="ti ti-checkbox"></i></div>
+      <span>DailyTrack</span>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginView">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in with your username and password.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="auth-submit" type="submit">Log in</button>
+      </form>
+      <div class="auth-switch">No account yet? <a id="showSignup">Sign up</a></div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupView" style="display:none;">
+      <h1>Create your account</h1>
+      <p class="sub">Pick a username, add an email, set a password.</p>
+      <form id="signupForm">
+        <div class="field">
+          <label for="signupUsername">Username</label>
+          <input id="signupUsername" type="text" autocomplete="username" required minlength="3">
+        </div>
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" autocomplete="new-password" required minlength="6">
+        </div>
+        <button class="auth-submit" type="submit">Sign up</button>
+      </form>
+      <div class="auth-switch">Already have an account? <a id="showLogin">Log in</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/supabase-client.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

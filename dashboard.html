@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DailyTrack</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><i class="ti ti-checkbox"></i></div>
+      <span class="brand-name">DailyTrack</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Today</a>
+    </div>
+    <button class="profile-chip" id="logoutBtn" title="Log out">
+      <div class="avatar" id="avatarInitial">Y</div>
+      <span id="usernameLabel">You</span>
+    </button>
+  </div>
+
+  <div class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 id="greeting">Good day</h1>
+        <p id="todayLabel"></p>
+      </div>
+      <div class="streak"><i class="ti ti-flame"></i><span id="streakLabel">0 day streak</span></div>
+    </div>
+
+    <div class="quote-card">
+      <i class="ti ti-quote"></i>
+      <div class="quote-text" contenteditable="true" id="quoteText">Add today's quote...</div>
+      <button class="quote-edit" id="quoteSaveBtn"><i class="ti ti-pencil"></i>Tap to edit</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="label">Habits completed</div>
+        <div class="value"><span id="habitsDone">0</span><small>/<span id="habitsTotal">0</span></small></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Studied today</div>
+        <div class="value"><span id="studiedToday">0h 0m</span><small>/<span id="studyGoalLabel">8h</span></small></div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Lectures done</div>
+        <div class="value"><span id="lecturesDone">0</span><small>/<span id="lecturesTotal">0</span></small></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Daily habits</h2>
+        <button class="add-btn" id="addHabitBtn"><i class="ti ti-plus"></i>Add habit</button>
+      </div>
+      <div class="habit-list" id="habitList"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Study timer</h2>
+        <div class="mode-toggle" id="modeToggle">
+          <button class="mode-btn active" data-mode="full">Full session</button>
+          <button class="mode-btn" data-mode="pomodoro">Pomodoro</button>
+        </div>
+      </div>
+      <div class="timer-card">
+        <div class="ring-wrap">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="65" fill="none" stroke="#DCEBFA" stroke-width="12"></circle>
+            <circle cx="75" cy="75" r="65" fill="none" stroke="#2F6FED" stroke-width="12"
+              stroke-linecap="round" stroke-dasharray="408.4" stroke-dashoffset="408.4" id="ringProgress"></circle>
+          </svg>
+          <div class="ring-label">
+            <div class="time" id="ringTime">0:00:00</div>
+            <div class="of" id="ringOf">of 8:00:00</div>
+          </div>
+        </div>
+        <div class="timer-info">
+          <select class="subject-select" id="timerSubjectSelect">
+            <option value="">General (no subject)</option>
+          </select>
+          <div class="sub" id="timerSub">Focused study session for today</div>
+          <div class="target-line">
+            <span>Goal <strong id="goalLabel">8h</strong></span>
+            <span class="dot-sep">&middot;</span>
+            <span>Done <strong id="doneLabel">0h 0m</strong></span>
+            <span class="dot-sep">&middot;</span>
+            <span class="gap" id="gapLabel">8h left</span>
+          </div>
+
+          <div class="pomo-panel" id="pomoPanel">
+            <div class="pomo-row">
+              <span class="pomo-label">Focus <strong>45 min</strong></span>
+              <span class="pomo-label">Break <strong>10 min</strong></span>
+              <span class="pomo-label" id="pomoCountLabel">Blocks today <strong>0</strong></span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn primary" id="timerStartBtn"><i class="ti ti-player-play"></i>Start</button>
+            <button class="btn" id="timerPauseBtn"><i class="ti ti-player-pause"></i>Pause</button>
+            <button class="btn" id="timerResetBtn"><i class="ti ti-refresh"></i>Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Study history</h2></div>
+      <div class="graph-card">
+        <div class="graph-summary">
+          <div class="item"><div class="label">Yesterday</div><div class="value" id="yesterdayHrs">0h 0m</div></div>
+          <div class="item"><div class="label">This week</div><div class="value" id="weekHrs">0h 0m</div></div>
+          <div class="item"><div class="label">Daily average</div><div class="value" id="avgHrs">0h 0m</div></div>
+        </div>
+        <div class="bar-chart" id="weekChart"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Time by subject</h2></div>
+      <div class="graph-card">
+        <div class="split-list" id="splitList"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Consistency</h2></div>
+      <div class="graph-card">
+        <div class="heatmap" id="heatmap"></div>
+        <div class="heat-legend">
+          <span>Less</span>
+          <div class="heat-cell"></div>
+          <div class="heat-cell" data-level="1"></div>
+          <div class="heat-cell" data-level="2"></div>
+          <div class="heat-cell" data-level="3"></div>
+          <div class="heat-cell" data-level="4"></div>
+          <span>More</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Lecture tracker</h2></div>
+      <div class="lecture-card">
+        <div class="lecture-form">
+          <input class="subject" id="newSubjectName" type="text" placeholder="Subject, e.g. DBMS">
+          <input class="count" id="newSubjectCount" type="number" min="1" placeholder="Total lectures">
+          <button class="btn primary" id="generateBtn"><i class="ti ti-sparkles"></i>Generate</button>
+        </div>
+        <div id="subjectBlocks"></div>
+      </div>
+    </section>
+
+  </div>
+
+<script src="js/supabase-client.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
